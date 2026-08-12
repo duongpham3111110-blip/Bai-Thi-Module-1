@@ -1,0 +1,50 @@
+import java.util.Scanner;
+
+public class Main {
+
+    // 1. Hàm kiểm tra năm nhuận
+    public static boolean isLeapYear(int year) {
+        return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+    }
+
+    // 2. Hàm kiểm tra định dạng MM/yyyy
+    public static boolean isValidDateFormat(String input) {
+        return input.matches("^(0[1-9]|1[0-2])/\\d{4}$");
+    }
+
+    // 3. Hàm tính số ngày trong tháng
+    public static int getDaysInMonth(int month, int year) {
+        switch (month) {
+            case 1: case 3: case 5: case 7: case 8: case 10: case 12:
+                return 31;
+            case 4: case 6: case 9: case 11:
+                return 30;
+            case 2:
+                return isLeapYear(year) ? 29 : 28;
+            default:
+                return -1;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Nhập tháng năm (MM/yyyy): ");
+        String input = scanner.nextLine().trim();
+
+        if (!isValidDateFormat(input)) {
+            System.out.println("Lỗi: Định dạng không hợp lệ! Vui lòng nhập dạng MM/yyyy (ví dụ: 01/2020).");
+        } else {
+            String[] parts = input.split("/");
+            int month = Integer.parseInt(parts[0]);
+            int year = Integer.parseInt(parts[1]);
+
+            int days = getDaysInMonth(month, year);
+            
+            // Thay đổi dòng in thông báo theo đúng yêu cầu
+            System.out.println("Tháng " + month + " năm " + year + " có " + days + " ngày.");
+        }
+
+        scanner.close();
+    }
+}

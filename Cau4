@@ -1,0 +1,122 @@
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
+class CongNhan {
+    private int stt;
+    private String hoTen;
+    private String ngaySinh;
+    private String diaChi;
+    private double luong;
+    private String chucVu;
+
+    public CongNhan() {
+    }
+
+    public CongNhan(int stt, String hoTen, String ngaySinh, String diaChi, double luong, String chucVu) {
+        this.stt = stt;
+        this.hoTen = hoTen;
+        this.ngaySinh = ngaySinh;
+        this.diaChi = diaChi;
+        this.luong = luong;
+        this.chucVu = chucVu;
+    }
+
+    // Getter và Setter
+    public int getStt() {
+        return stt;
+    }
+
+    public void setStt(int stt) {
+        this.stt = stt;
+    }
+
+    public String getHoTen() {
+        return hoTen;
+    }
+
+    public void setHoTen(String hoTen) {
+        this.hoTen = hoTen;
+    }
+
+    public String getNgaySinh() {
+        return ngaySinh;
+    }
+
+    public void setNgaySinh(String ngaySinh) {
+        this.ngaySinh = ngaySinh;
+    }
+
+    public String getDiaChi() {
+        return diaChi;
+    }
+
+    public void setDiaChi(String diaChi) {
+        this.diaChi = diaChi;
+    }
+
+    public double getLuong() {
+        return luong;
+    }
+
+    public void setLuong(double luong) {
+        this.luong = luong;
+    }
+
+    public String getChucVu() {
+        return chucVu;
+    }
+
+    public void setChucVu(String chucVu) {
+        this.chucVu = chucVu;
+    }
+}
+
+public class Main {
+
+    public static void sapXepTheoTen(List<CongNhan> danhSach) {
+        Collections.sort(danhSach, new Comparator<CongNhan>() {
+            @Override
+            public int compare(CongNhan cn1, CongNhan cn2) {
+                return cn1.getHoTen().compareToIgnoreCase(cn2.getHoTen());
+            }
+        });
+
+        for (int i = 0; i < danhSach.size(); i++) {
+            danhSach.get(i).setStt(i + 1);
+        }
+    }
+
+    public static void hienThiDanhSach(List<CongNhan> danhSach) {
+        System.out.println("=========================================================================");
+        System.out.println("                            QUẢN LÝ CÔNG NHÂN                            ");
+        System.out.println("=========================================================================");
+        System.out.printf("| %-4s | %-15s | %-12s | %-12s | %-8s | %-8s |\n", 
+                "STT", "Ho va ten", "Ngay sinh", "Dia chi", "Luong", "Chuc vu");
+        System.out.println("-------------------------------------------------------------------------");
+
+        for (CongNhan cn : danhSach) {
+            System.out.printf("| %-4d | %-15s | %-12s | %-12s | %-8.0f | %-8s |\n",
+                    cn.getStt(),
+                    cn.getHoTen(),
+                    cn.getNgaySinh(),
+                    cn.getDiaChi(),
+                    cn.getLuong(),
+                    cn.getChucVu());
+        }
+        System.out.println("=========================================================================");
+    }
+
+    public static void main(String[] args) {
+     
+        List<CongNhan> danhSachCongNhan = new ArrayList<>();
+
+        danhSachCongNhan.add(new CongNhan(1, "Pham Van A", "11-11-1999", "Thanh Hoa", 1990, "Abc"));
+        danhSachCongNhan.add(new CongNhan(2, "Nguyen Thi B", "11-11-1997", "Ha Noi", 1996, "Abc"));
+        danhSachCongNhan.add(new CongNhan(3, "Le Anh C", "11-11-1998", "Nam Dinh", 1999, "Abc"));
+
+        sapXepTheoTen(danhSachCongNhan);
+        hienThiDanhSach(danhSachCongNhan);
+    }
+}
